@@ -1,5 +1,5 @@
 export function bmiValue(height,weight){
- if(!Number.isFinite(Number(height))||!Number.isFinite(Number(weight))||+height<=0||+weight<=0) return null
+ if(!Number.isFinite(Number(height))||!Number.isFinite(Number(weight))||+height<1||+height>300||+weight<1||+weight>500) return null
  return +(+weight / ((+height/100)**2)).toFixed(1)
 }
 export function bmiCategory(value){return value==null?'請輸入身高與體重':value<18.5?'體重過輕':value<24?'正常範圍':value<27?'過重':'肥胖'}
