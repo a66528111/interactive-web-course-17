@@ -11,8 +11,8 @@ export const weeks = [
  {n:10,title:'Fetch API 與資料串接',short:'Fetch API 與資料串接',group:'Vue 與資料',tags:['Fetch','async/await','JSON'],desc:'串接不需金鑰的 MyMemory 翻譯 API，以 async/await 取得回應，支援重新抓取。',goal:'公開 API 真實請求、資料呈現、載入提示、錯誤處理和重新抓取按鈕。',demo:'即時翻譯 API'},
  {n:11,title:'3D 網站：我的 3D 地圖規劃',short:'3D 地圖規劃',group:'3D 與 AI Skill',tags:['場景','動線','規劃'],desc:'以虛構學習島規劃場景、統一視覺、互動功能與內容動線。',goal:'依教師的四項要求：場景與原因、視覺風格、操作方式、資料與走訪動線。',demo:'3D 地圖設計規劃板'},
  {n:12,title:'3D 網站：個人 3D 地圖展示',short:'3D 個人學習島',group:'3D 與 AI Skill',tags:['Three.js','WebGL','視角'],desc:'將課程內容設計為可旋轉、縮放、點擊的低多邊形學習島。',goal:'實際呈現與說明自製 3D 地圖，點選地標開啟對應內容。',demo:'學習島｜3D 地圖初版'},
- {n:13,title:'3D 網站：作品回饋與修正',short:'3D 作品回饋',group:'3D 與 AI Skill',tags:['回饋','迭代','QA'],desc:'收集與分類作品使用回饋，記錄待改善事項，不填寫虛構同學評語。',goal:'根據實際回饋排列修正優先順序，保留改版紀錄。',demo:'3D 回饋與修正清單'},
- {n:14,title:'3D 網站設計成 Skill',short:'3D 網站 Skill 與全新地圖',group:'3D 與 AI Skill',tags:['Skill','規則','新素材'],desc:'整理前兩週 AI 協作規則，建立可重用 SKILL.md，再使用不同素材生成第二個真實 3D 地圖。',goal:'教師要求修正版 Skill、新舊兩個網站網址及公開網路展示；公開需先確認。',demo:'星際學習站｜新版 3D 地圖'},
+ {n:13,title:'3D 網站：作品回饋與修正',short:'3D 作品回饋',group:'3D 與 AI Skill',tags:['回饋','迭代','QA'],desc:'檢視作品的操作性、相容性及視覺設計，記錄修正成果。',goal:'根據作品檢視排列修正優先順序，保留改版紀錄並收集其他回饋。',demo:'3D 回饋與修正清單'},
+ {n:14,title:'3D 網站設計成 Skill',short:'3D 網站 Skill 與全新地圖',group:'3D 與 AI Skill',tags:['Skill','規則','新素材'],desc:'整理前兩週 AI 協作規則，建立可重用 SKILL.md，再使用不同素材生成第二個真實 3D 地圖。',goal:'教師要求修正版 Skill、新舊網址及公開網路展示。',demo:'星際學習站｜新版 3D 地圖'},
  {n:15,title:'Google Apps Script（一）',short:'GAS 隨機抽籤器',group:'自動化與驗收',tags:['GAS','SpreadsheetApp','亂數'],desc:'依老師簡報，從 S01–S20 模擬名單隨機抽出一位，寫回試算表並記錄時間。',goal:'教師要求使用模擬代號不放真實個資，親自成功執行至少三次；提供正式 Apps Script 程式與本機展示，12/29 雲端三次寫入已驗收。',demo:'模擬名單抽籤器'},
  {n:16,title:'GAS：指揮 AI 做提醒與證書',short:'GAS 提醒與證書',group:'自動化與驗收',tags:['GAS','Trigger','提醒','證書'],desc:'建立作業期限提醒與學習證書的可操作流程，提供腳本和明確測試模式。',goal:'依教師任選作業期限、社團、證照到期等情境，採作業期限；12/29 已真正執行雲端提醒預覽並寫回試算表；證書為網頁示範，不假裝寄送。',demo:'到期提醒及證書產生'},
  {n:17,title:'網站健檢與修版 Skill',short:'網站健檢與修版',group:'自動化與驗收',tags:['QA','可及性','RWD','Skill'],desc:'使用實際檢查項目找出問題，紀錄修正及重新驗證，並產出可重複使用的網站健檢 Skill。',goal:'按可讀性、操作性、資料驗證、響應式及錯誤狀態檢查自己的網站。',demo:'網站健檢與報告'}
