@@ -16,7 +16,7 @@ function readRoute(){const m=location.hash.match(/^#week\/(\d+)$/);week.value=m&
 function navigate(n){week.value=n;location.hash=n?'week/'+n:'home';menuOpen.value=false;window.scrollTo({top:0,behavior:'instant'});if(n&&!visited.value.includes(n))visited.value.push(n)}
 function toggleDone(n){done.value=done.value.includes(n)?done.value.filter(x=>x!==n):[...done.value,n]}
 watch([done,visited],()=>{localStorage.setItem('icw-done-v1',JSON.stringify(done.value));localStorage.setItem('icw-visited-v1',JSON.stringify(visited.value))},{deep:true})
-function key(e){if(!presentation.value||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight'){navigate(Math.min(17,week.value+1));e.preventDefault()}if(e.key==='ArrowLeft'){navigate(Math.max(0,week.value-1));e.preventDefault()}}
+function key(e){if(e.key==='Escape'&&menuOpen.value){menuOpen.value=false;e.preventDefault();return}if(!presentation.value||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight'){navigate(Math.min(17,week.value+1));e.preventDefault()}if(e.key==='ArrowLeft'){navigate(Math.max(0,week.value-1));e.preventDefault()}}
 onMounted(()=>{readRoute();window.addEventListener('hashchange',readRoute);window.addEventListener('keydown',key)})
 onBeforeUnmount(()=>{window.removeEventListener('hashchange',readRoute);window.removeEventListener('keydown',key)})
 const codeExamples={
@@ -114,11 +114,11 @@ function downloadDraws(){saveText('抽籤紀錄.csv','代號,時間\n'+draws.val
 </script>
 <template>
 <div class="app-shell" :class="{presentation}">
- <aside class="sidebar" :class="{open:menuOpen}"><div class="brand"><div class="brand-logo">W<span>17</span></div><div><b>互動式網頁設計</b><small>SEMESTER WORKSPACE</small></div></div>
+ <aside id="course-sidebar" class="sidebar" :class="{open:menuOpen}"><div class="brand"><div class="brand-logo">W<span>17</span></div><div><b>互動式網頁設計</b><small>SEMESTER WORKSPACE</small></div></div>
  <button class="nav-home" :class="{active:week===0}" @click="navigate(0)">▦　課程總覽</button>
  <div class="side-scroll"><div v-for="g in groups" :key="g" class="nav-group"><small>{{g}}</small><button v-for="w in weeks.filter(x=>x.group===g)" :key="w.n" :class="{active:week===w.n}" @click="navigate(w.n)"><span class="week-num">{{String(w.n).padStart(2,'0')}}</span><span>{{w.short}}</span><i v-if="done.includes(w.n)">✓</i></button></div></div>
  <div class="sidebar-footer"><b>曾士宸</b><small>3B032088 · 資訊管理系</small><div class="progress-track"><i :style="{width:done.length/17*100+'%'}"></i></div><small>{{statusText}}</small></div></aside>
- <main class="main-panel"><header class="topbar"><button class="mobile-toggle btn ghost" aria-label="課程選單" @click="menuOpen=!menuOpen">☰</button><span class="crumb">115-1 學習成果 <span>/</span> {{week?'第 '+week+' 週':'全部章節'}}</span><div class="top-actions"><button class="btn secondary" @click="presentation=!presentation">{{presentation?'離開發表模式':'發表模式'}}</button><button v-if="presentation" class="btn ghost" @click="navigate(0)">總覽</button></div></header>
+ <main class="main-panel"><header class="topbar"><button class="mobile-toggle btn ghost" aria-label="課程選單" :aria-expanded="menuOpen" aria-controls="course-sidebar" @click="menuOpen=!menuOpen">☰</button><span class="crumb">115-1 學習成果 <span>/</span> {{week?'第 '+week+' 週':'全部章節'}}</span><div class="top-actions"><button class="btn secondary" @click="presentation=!presentation">{{presentation?'離開發表模式':'發表模式'}}</button><button v-if="presentation" class="btn ghost" @click="navigate(0)">總覽</button></div></header>
  <div v-if="week===0" class="page">
   <section class="hero"><div><span class="eyebrow">國立勤益科技大學 · 資訊管理系</span><h1>互動式網頁設計<br><em>期末成果管理平台</em></h1><p>從 HTML5、CSS 和 JavaScript，到 Vue 3、3D 網頁、AI Skill 與 Google Apps Script，依 17 週主題整理可操作的實作作品與學習說明。</p><div class="hero-actions"><button class="btn primary" @click="navigate(1)">開始瀏覽</button><button class="btn secondary" @click="navigate(12)">展示 3D 地圖</button></div></div>
     <div class="hero-art" aria-hidden="true"><div class="art-orbit"><span>HTML</span><span>Vue 3</span><span>API</span><span>3D</span><span>GAS</span><div class="art-center"><b>17</b><small>WEEKS</small></div></div></div></section>
